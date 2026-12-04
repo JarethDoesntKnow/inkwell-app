@@ -41,7 +41,7 @@ rsync -az -e 'ssh -i /path/to/inkwell.key' \
   --exclude='.git' --exclude='node_modules' --exclude='dist' \
   --exclude='/data/' --exclude='/judging/' --exclude='/test-results/' \
   --exclude='/playwright-report/' --exclude='/scripts/tmp/' \
-  --include='.env.production.example' --exclude='.env*' \
+  --exclude='.env*' \
   ./ ubuntu@SERVER_IP:inkwell/
 ```
 
@@ -49,7 +49,7 @@ On the server:
 
 ```bash
 cd ~/inkwell
-cp .env.production.example .env.production
+cp production.env.example .env.production
 chmod 600 .env.production
 nano .env.production
 ```

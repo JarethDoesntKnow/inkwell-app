@@ -7,15 +7,15 @@ The application and database stay on the Windows computer.
 
 ## Install the application
 
-1. Install Node.js 24 or later. Extract the Inkwell source into `C:\Inkwell`.
+1. Install Node.js 24 or later. Extract the Inkwell source into `C:\path\to\inkwell-source`.
 2. Install and sign in to Tailscale if you want a public internet link. Its free
    Personal plan is for non-commercial use. Funnel is available on all plans.
 3. In PowerShell as Administrator, run the installer with the computer's Tailscale
    DNS name, which is shown by `tailscale status --json` under `Self.DNSName`:
 
 ```powershell
-Set-Location C:\Inkwell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\windows\Install-Inkwell.ps1 -PublicUrl https://YOUR-COMPUTER.YOUR-TAILNET.ts.net
+Set-Location C:\path\to\inkwell-source
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\windows\Install-Inkwell.ps1 -PublicUrl https://inkwell.example.com
 ```
 
 The installer downloads dependencies, builds Inkwell and creates two scheduled tasks:
@@ -87,11 +87,12 @@ not survive disk failure.
 For an update, make a database backup, stop `Inkwell Server` in Task Scheduler, and
 confirm the Inkwell Node process has stopped before replacing application files.
 Stopping a scheduled task can leave its Node child running. Inspect the exact
-application command line, stop only that process, and wait for it to exit:
+application command line from the Inkwell source folder, stop only that process, and wait for it to exit:
 
 ```powershell
+$inkwellServer = [regex]::Escape((Join-Path (Get-Location) 'apps\server\dist\index.js'))
 Get-CimInstance Win32_Process |
-    Where-Object { $_.Name -eq "node.exe" -and $_.CommandLine -match "C:\\Inkwell\\apps\\server\\dist\\index.js" } |
+    Where-Object { $_.Name -eq "node.exe" -and $_.CommandLine -match $inkwellServer } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force; Wait-Process -Id $_.ProcessId -ErrorAction SilentlyContinue }
 ```
 

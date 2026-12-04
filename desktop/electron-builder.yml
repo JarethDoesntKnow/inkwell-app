@@ -7,6 +7,12 @@ files:
 extraResources:
   - from: .runtime
     to: runtime
+  # electron-builder skips a top-level node_modules in a resource mapping.
+  - from: .runtime/node_modules
+    to: runtime/node_modules
+    filter:
+      - '**/*'
+      - '!better-sqlite3/build/{Makefile,*.mk,*.gypi,*.sln,*.vcxproj*}'
   - from: ../LICENSE
     to: LICENSE
 npmRebuild: false

@@ -1,11 +1,12 @@
 import { HTTPException } from 'hono/http-exception';
+import { isEmailAddress } from '../../core/http/email.js';
 import { db, hashPassword, id, now, type UserRow } from '../../db.js';
 
 const COLORS = ['#7c6cf2', '#e5534b', '#3fb950', '#d29922', '#58a6ff', '#db61a2', '#f0883e', '#39c5cf', '#a371f7', '#8bc34a'];
 
 export function validEmail(e: unknown): string {
   const s = String(e || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) throw new HTTPException(400, { message: 'Enter a valid email address' });
+  if (!isEmailAddress(s)) throw new HTTPException(400, { message: 'Enter a valid email address' });
   return s;
 }
 export function validPassword(p: unknown): string {

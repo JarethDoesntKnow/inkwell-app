@@ -3,6 +3,8 @@ import { HTTPException } from 'hono/http-exception';
 import { projectAccess, unlockProject, writeUser, type Env } from '../../auth.js';
 import { db, id, now, projectRole, ROLE_RANK, type ProjectRow, type Role, type UserRow } from '../../db.js';
 import { refreshAccess } from '../../collab.js';
+import { attemptLimit, passwordWindowMs, requestPeer } from '../../core/http/attemptLimit.js';
+import { isEmailAddress } from '../../core/http/email.js';
 import { projectBody } from '../../core/http/projectBody.js';
 import { notify } from '#modules/notifications';
 
@@ -13,13 +15,20 @@ publicAccessRoutes.get('/invites/:token', (c) => {
   return c.json({ invite: inv });
 });
 
+const unlockAttempts = attemptLimit(10, passwordWindowMs);
+
 export const unlockRoutes = new Hono<Env>();
 unlockRoutes.post('/projects/:id/unlock', async (c) => {
   const b = await projectBody(c);
   const pid = c.req.param('id');
   const { role } = projectRole(pid, writeUser(c).id);
   if (!role) throw new HTTPException(403, { message: 'You do not have access to this project' });
-  if (!unlockProject(c.get('session'), pid, String(b.password || ''))) throw new HTTPException(401, { message: 'Wrong project password' });
+  const key = JSON.stringify([requestPeer(c), pid]);
+  unlockAttempts.check(key);
+  if (!unlockProject(c.get('session'), pid, String(b.password || ''))) {
+    unlockAttempts.record(key);
+    throw new HTTPException(401, { message: 'Wrong project password' });
+  }
   return c.json({ ok: true });
 });
 
@@ -106,7 +115,36 @@ membershipRoutes.post('/invites/:token/accept', (c) => {
 });
 
 membershipRoutes.get('/users/search', (c) => {
-  const q = `%${(c.req.query('q') || '').toLowerCase()}%`;
-  const rows = db.prepare('SELECT id, name, email, color FROM users WHERE disabled = 0 AND (lower(name) LIKE ? OR lower(email) LIKE ?) LIMIT 10').all(q, q);
+  const query = (c.req.query('q') || '').trim().toLowerCase();
+  if (query.length < 2) return c.json({ users: [] });
+
+  const user = writeUser(c);
+  const q = `%${query}%`;
+  const select = 'SELECT id, name, email, color FROM users WHERE disabled = 0';
+  const partial = '(lower(name) LIKE ? OR lower(email) LIKE ?)';
+  if (user.is_admin) {
+    const rows = db.prepare(`${select} AND ${partial} LIMIT 10`).all(q, q);
+    return c.json({ users: rows });
+  }
+
+  if (isEmailAddress(query)) {
+    const exact = db.prepare(`${select} AND email = ? COLLATE NOCASE LIMIT 1`).get(query);
+    if (exact) return c.json({ users: [exact] });
+  }
+
+  const rows = db.prepare(`
+    WITH shared_projects AS (
+      SELECT p.id, p.owner_id
+      FROM projects p
+      LEFT JOIN project_members m ON m.project_id = p.id AND m.user_id = ?
+      WHERE p.deleted = 0 AND (p.owner_id = ? OR m.user_id IS NOT NULL)
+    )
+    ${select} AND ${partial} AND id IN (
+      SELECT owner_id FROM shared_projects
+      UNION
+      SELECT m.user_id FROM project_members m JOIN shared_projects p ON p.id = m.project_id
+    )
+    LIMIT 10
+  `).all(user.id, user.id, q, q);
   return c.json({ users: rows });
 });

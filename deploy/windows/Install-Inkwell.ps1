@@ -12,7 +12,7 @@ $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
     [Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) { throw 'Run this installer from PowerShell as Administrator.' }
 if ($PublicUrl.Scheme -ne 'https' -or $PublicUrl.AbsolutePath -ne '/' -or $PublicUrl.Query -or $PublicUrl.Fragment) {
-    throw 'PublicUrl must be an HTTPS origin, for example https://computer.example.ts.net.'
+    throw 'PublicUrl must be an HTTPS origin, for example https://inkwell.example.com.'
 }
 $appDirectory = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $node = (Get-Command node.exe -ErrorAction Stop).Source

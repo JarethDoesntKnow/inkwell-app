@@ -1,9 +1,9 @@
 {
   "name": "inkwell-desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Local-first screenwriting and preproduction.",
-  "author": "Jareth Armstrong <210791735+JarethDoesntKnow@users.noreply.github.com>",
+  "author": "Inkwell contributors <noreply@github.com>",
   "homepage": "https://github.com/JarethDoesntKnow/inkwell-app",
   "license": "MIT",
   "desktopName": "inkwell-desktop.desktop",

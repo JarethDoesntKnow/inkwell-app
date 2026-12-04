@@ -6,15 +6,18 @@ A desktop screenwriting and preproduction app with a keyboard-first workspace. Y
 
 ## Download and install
 
-Get Inkwell from [GitHub Releases](https://github.com/JarethDoesntKnow/inkwell-app/releases). Pick the download for your computer.
+Get the Linux installer from [GitHub Releases](https://github.com/JarethDoesntKnow/inkwell-app/releases).
 
-- **Windows:** Open the `.exe` installer, then open Inkwell from the Start menu.
-- **macOS:** Open the `.dmg`, drag Inkwell to Applications, and open it. Pick `arm64` for Apple silicon or `x64` for an Intel Mac.
-- **Linux:** Open the `.deb` on Debian or Ubuntu. With the AppImage, mark it as executable in your file manager and double-click it.
+- On Debian or Ubuntu, download the `.deb`, open it with your software installer, and then open Inkwell from the apps menu.
+- On other Linux distributions, download the AppImage. In your file manager, open its Properties, allow it to run as a program, then double-click it.
 
-Inkwell opens straight into your workspace. There's no signup, and you don't need to install Node.js. Your projects are saved on your computer and writing works offline.
+Your projects are saved on your computer and writing works offline. The installer includes Node.js.
 
-The first downloads are unsigned preview builds. Windows and macOS may flag them as coming from an unidentified publisher. Download only from the project's Releases page.
+## Security
+
+The desktop app runs only on your computer. It listens on `127.0.0.1` and opens your workspace without asking you to sign up.
+
+Use [GitHub private vulnerability reporting](https://github.com/JarethDoesntKnow/inkwell-app/security/advisories/new) to report a vulnerability. The form is available once the repository is public and private reporting is enabled.
 
 ## What you can do
 

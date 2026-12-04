@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { clearSession, createSession, requireUser, setSessionCookie, writeUser, type Env } from '../../auth.js';
+import { attemptLimit, passwordWindowMs, remotePeer } from '../../core/http/attemptLimit.js';
 import { authBody } from '../../core/http/authBody.js';
 import { db, getIntegrations, hashPassword, setIntegrations, userPublic, verifyPassword, type UserRow } from '../../db.js';
 import { jsonText } from '../../safeJson.js';
@@ -13,6 +15,10 @@ function account(user: UserRow) {
 
 export function createAuthRoutes(publicIntegrations: () => Record<string, unknown>) {
   const authRoutes = new Hono<Env>();
+  const setupAttempts = attemptLimit(10, 60 * 60_000);
+  const signupAttempts = attemptLimit(10, 60 * 60_000);
+  const loginByEmail = attemptLimit(10, passwordWindowMs);
+  const loginByIp = attemptLimit(50, passwordWindowMs);
 
   authRoutes.get('/setup', (c) => {
     const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n;
@@ -20,6 +26,11 @@ export function createAuthRoutes(publicIntegrations: () => Record<string, unknow
   });
 
   authRoutes.post('/setup', async (c) => {
+    const peer = remotePeer(c);
+    if (peer) {
+      setupAttempts.check(peer);
+      setupAttempts.record(peer);
+    }
     const b = await authBody(c);
     const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n;
     if (n > 0) throw new HTTPException(409, { message: 'Setup already completed' });
@@ -30,6 +41,11 @@ export function createAuthRoutes(publicIntegrations: () => Record<string, unknow
   });
 
   authRoutes.post('/auth/signup', async (c) => {
+    const peer = remotePeer(c);
+    if (peer) {
+      signupAttempts.check(peer);
+      signupAttempts.record(peer);
+    }
     const b = await authBody(c);
     const reg = getIntegrations().registration;
     const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n;
@@ -46,10 +62,25 @@ export function createAuthRoutes(publicIntegrations: () => Record<string, unknow
 
   authRoutes.post('/auth/login', async (c) => {
     const b = await authBody(c);
-    const u = db.prepare('SELECT * FROM users WHERE email = ?').get(String(b.email || '').trim().toLowerCase()) as UserRow | undefined;
-    if (!u || !verifyPassword(String(b.password || ''), u.password_hash)) throw new HTTPException(401, { message: 'Wrong email or password' });
-    if (u.disabled) throw new HTTPException(403, { message: 'This account is disabled' });
+    const email = String(b.email || '').trim().toLowerCase();
+    // Funnel can connect over loopback. Without a trusted proxy, forwarded IPs are unverified.
+    const ip = remotePeer(c);
+    const emailKey = createHash('sha256').update(JSON.stringify([ip, email])).digest('hex');
+    if (ip) loginByIp.check(ip);
+    loginByEmail.check(emailKey);
+
+    const u = db.prepare('SELECT * FROM users WHERE email = ?').get(email) as UserRow | undefined;
+    const valid = u && verifyPassword(String(b.password || ''), u.password_hash);
+    if (!u || !valid || u.disabled) {
+      loginByEmail.record(emailKey);
+      if (ip) loginByIp.record(ip);
+      if (u?.disabled && valid) {
+        throw new HTTPException(403, { message: 'This account is disabled' });
+      }
+      throw new HTTPException(401, { message: 'Wrong email or password' });
+    }
     setSessionCookie(c, createSession(u.id));
+    loginByEmail.clear(emailKey);
     return c.json({ user: userPublic(u) });
   });
 

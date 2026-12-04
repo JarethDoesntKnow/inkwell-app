@@ -13,6 +13,14 @@ Get the Linux installer from [GitHub Releases](https://github.com/JarethDoesntKn
 
 Your projects are saved on your computer and writing works offline. The installer includes Node.js.
 
+## Updates
+
+When you open Inkwell, it checks GitHub for a newer version at most once a day. The check sends no account or project information. If there's an update, Inkwell shows a notice with a download link. Inkwell never downloads or installs updates on its own.
+
+To turn off these checks, uncheck **Check for updates automatically** in the **Updates** menu. You can still use **Check for updates now** whenever you like.
+
+If you're on 0.1.0 or 0.1.1, download and install 0.1.2 from GitHub Releases once to get update notices.
+
 ## Security
 
 The desktop app runs only on your computer. It listens on `127.0.0.1` and opens your workspace without asking you to sign up.

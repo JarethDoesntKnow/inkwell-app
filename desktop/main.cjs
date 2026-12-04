@@ -1,7 +1,8 @@
-const { app, BrowserWindow, dialog, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, MenuItem, dialog, session, shell } = require('electron');
 const { fork } = require('node:child_process');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
+const { installUpdateMenu } = require('./updates.cjs');
 
 const packaged = app.isPackaged;
 const runtime = packaged ? path.join(process.resourcesPath, 'runtime') : path.resolve(__dirname, '..');
@@ -128,6 +129,8 @@ async function start() {
   });
   protectNavigation(mainWindow.webContents, url.origin);
   await mainWindow.loadURL(url.href);
+  const checkForUpdates = installUpdateMenu({ app, Menu, MenuItem, dialog, shell, window: mainWindow });
+  void checkForUpdates();
 }
 
 function fail(error) {

@@ -1,7 +1,7 @@
 {
   "name": "inkwell",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Self-hosted collaborative screenwriting app",
   "workspaces": [
     "packages/shared",

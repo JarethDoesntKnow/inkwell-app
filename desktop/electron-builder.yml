@@ -4,6 +4,7 @@ artifactName: Inkwell-${version}-${os}-${arch}.${ext}
 icon: ../apps/web/public/icon-512.png
 files:
   - main.cjs
+  - updates.cjs
 extraResources:
   - from: .runtime
     to: runtime

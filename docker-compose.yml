@@ -1,0 +1,38 @@
+# docker compose up -d   →   http://localhost:8787
+services:
+  inkwell:
+    build: .
+    image: inkwell:latest
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - inkwell-data:/data
+    environment:
+      PORT: 8787
+      DATA_DIR: /data
+      # PUBLIC_URL: https://inkwell.example.com
+      # SECURE_COOKIES: "1"            # set when served over HTTPS
+      # REGISTRATION: invite           # open | invite | closed
+      # --- optional integrations (all self-hostable) ---
+      # TTS_KIND: openai               # Kokoro-FastAPI / openedai-speech (OpenAI-compatible)
+      # TTS_URL: http://kokoro:8880
+      # TRANSLATE_KIND: libretranslate
+      # TRANSLATE_URL: http://libretranslate:5000
+      # VIDEO_KIND: jitsi
+      # VIDEO_URL: https://meet.example.com
+      # BACKUP_INTERVAL_HOURS: 24
+      # BACKUP_WEBDAV_URL: https://cloud.example.com/remote.php/dav/files/me/inkwell/
+      # BACKUP_S3_ENDPOINT: https://s3.example.com
+      # BACKUP_S3_BUCKET: inkwell-backups
+
+  # Optional companions (uncomment to run them alongside):
+  # libretranslate:
+  #   image: libretranslate/libretranslate:latest
+  #   restart: unless-stopped
+  # kokoro:
+  #   image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+  #   restart: unless-stopped
+
+volumes:
+  inkwell-data:

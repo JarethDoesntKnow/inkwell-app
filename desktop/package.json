@@ -1,0 +1,19 @@
+{
+  "name": "inkwell-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first screenwriting and preproduction.",
+  "author": "Jareth Armstrong <210791735+JarethDoesntKnow@users.noreply.github.com>",
+  "homepage": "https://github.com/JarethDoesntKnow/inkwell-app",
+  "license": "MIT",
+  "desktopName": "inkwell-desktop.desktop",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package": "node package.mjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "inkwell",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Self-hosted collaborative screenwriting app",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @inkwell/web && npm run build -w @inkwell/server",
+    "start": "node apps/server/dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "node scripts/generate-module-manifests.mjs && tsc -p packages/shared && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
+    "check:boundaries": "node scripts/check-import-boundaries.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@babel/parser": "^7.29.13",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "fast-check": "^3.23.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

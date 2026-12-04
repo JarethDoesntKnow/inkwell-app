@@ -1,0 +1,20 @@
+import {test,expect} from 'vitest';
+import * as Y from 'yjs';
+import { createElement, patchElement, removeElement, elementResolver, tagRecord, scriptWithElementNames, computeBreakdown, breakdownRecord, readElementRecords, collectProduction } from '@inkwell/shared/modules/breakdown';
+import { parseFountain } from '@inkwell/shared/modules/transfer';
+test('all breakdown projections keep stale and unknown identities separate from name matches',()=>{
+ const p=new Y.Doc(),id=createElement(p,'props','Alpha');
+ removeElement(p,id);
+ const replacement=createElement(p,'props','Alpha');
+ patchElement(p,replacement,{name:'Alpha',category:'props'},{notes:'REPLACEMENT'});
+ const script=parseFountain('INT. ROOM - DAY\n\nAlpha waits.');
+ script.meta.tags=[{id:'t',name:'Alpha',category:'props',element:true,elementId:id,color:'#fff'}];
+ const line=script.blocks[1];if(line.kind==='line')line.runs=[{text:'Alpha waits.',tags:['t']}];
+ const projected=scriptWithElementNames(p,script),b=computeBreakdown(projected);
+ expect(b.elements[0].elementId).toBe(id);
+ expect(breakdownRecord(readElementRecords(p),b.elements[0])).toBeUndefined();
+ expect(collectProduction(p,'d',script)?.elements).toBeUndefined();
+ patchElement(p,replacement,{name:'Alpha',category:'props'},{name:'Replacement'});
+ expect(tagRecord(elementResolver(p),{name:'Alpha',category:'props',elementId:'props:replacement'})).toBeUndefined();
+ p.destroy();
+});

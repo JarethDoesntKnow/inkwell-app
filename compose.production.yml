@@ -1,0 +1,54 @@
+name: inkwell-production
+
+services:
+  inkwell:
+    build: .
+    image: inkwell-production:local
+    restart: unless-stopped
+    ports:
+      # First-run setup and maintenance are available through an SSH tunnel.
+      - "127.0.0.1:8787:8787"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      DATA_DIR: /data
+      PUBLIC_URL: https://${INKWELL_DOMAIN:?Set INKWELL_DOMAIN in .env.production}
+      SECURE_COOKIES: ${SECURE_COOKIES:-1}
+      REGISTRATION: ${REGISTRATION:-open}
+    volumes:
+      - inkwell-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    # Start this profile after completing first-run setup.
+    profiles: [public]
+    restart: unless-stopped
+    depends_on:
+      inkwell:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      INKWELL_DOMAIN: ${INKWELL_DOMAIN:?Set INKWELL_DOMAIN in .env.production}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env.production}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  inkwell-data:
+  caddy-data:
+  caddy-config:

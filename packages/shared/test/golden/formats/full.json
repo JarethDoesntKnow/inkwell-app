@@ -1,0 +1,378 @@
+{
+  "format": "inkwell-screenplay",
+  "version": 1,
+  "document": {
+    "meta": {
+      "template": "feature",
+      "lang": "en",
+      "titlePage": {
+        "title": "Full Featured",
+        "credit": "Written by",
+        "authors": "Grace Hopper\nand Alan Turing",
+        "source": "Based on the novel by Someone",
+        "draftDate": "November 4, 2026",
+        "contact": "Agent Name\nagent@example.com",
+        "copyright": "(c) 2026"
+      },
+      "sceneNumbers": {
+        "show": true,
+        "locked": true
+      },
+      "lockedPages": {
+        "locked": false,
+        "anchors": []
+      },
+      "revisions": {
+        "drafts": [
+          {
+            "id": "blue",
+            "name": "Blue Rev.",
+            "color": "#9ec5fe",
+            "date": "2026-11-04"
+          }
+        ],
+        "current": "blue",
+        "mark": "*"
+      },
+      "tags": [],
+      "customTypes": [
+        {
+          "id": "sfx",
+          "label": "SFX",
+          "marginLeft": 1.5,
+          "width": 6,
+          "uppercase": true,
+          "spaceBefore": 1
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "kind": "line",
+        "id": "e1",
+        "type": "section",
+        "runs": [
+          {
+            "text": "ACT ONE"
+          }
+        ],
+        "level": 1
+      },
+      {
+        "kind": "line",
+        "id": "e2",
+        "type": "section",
+        "runs": [
+          {
+            "text": "The Lab"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "kind": "line",
+        "id": "e3",
+        "type": "scene",
+        "runs": [
+          {
+            "text": "INT. NAVAL LAB - DAY"
+          }
+        ],
+        "sceneNumber": "1"
+      },
+      {
+        "kind": "line",
+        "id": "e4",
+        "type": "synopsis",
+        "runs": [
+          {
+            "text": "Grace finds the bug."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e5",
+        "type": "action",
+        "runs": [
+          {
+            "text": "A room full of relays. GRACE (40s) leans over a panel. She's "
+          },
+          {
+            "text": "focused",
+            "italic": true
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "brilliant",
+            "bold": true
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "tired",
+            "underline": true
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e6",
+        "type": "character",
+        "runs": [
+          {
+            "text": "GRACE"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e7",
+        "type": "parenthetical",
+        "runs": [
+          {
+            "text": "(muttering)"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e8",
+        "type": "dialogue",
+        "runs": [
+          {
+            "text": "There's something in here."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e9",
+        "type": "character",
+        "runs": [
+          {
+            "text": "ALAN (O.S.)"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e10",
+        "type": "dialogue",
+        "runs": [
+          {
+            "text": "What did you say?"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e11",
+        "type": "character",
+        "runs": [
+          {
+            "text": "GRACE"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e12",
+        "type": "dialogue",
+        "runs": [
+          {
+            "text": "A moth. A real one!"
+          }
+        ]
+      },
+      {
+        "kind": "columns",
+        "id": "e17",
+        "variant": "dual",
+        "columns": [
+          [
+            {
+              "kind": "line",
+              "id": "e13",
+              "type": "character",
+              "runs": [
+                {
+                  "text": "BRIAN"
+                }
+              ]
+            },
+            {
+              "kind": "line",
+              "id": "e14",
+              "type": "dialogue",
+              "runs": [
+                {
+                  "text": "Wait for it."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "kind": "line",
+              "id": "e15",
+              "type": "character",
+              "runs": [
+                {
+                  "text": "CLAIRE"
+                }
+              ]
+            },
+            {
+              "kind": "line",
+              "id": "e16",
+              "type": "dialogue",
+              "runs": [
+                {
+                  "text": "I'm waiting."
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e18",
+        "type": "note",
+        "runs": [
+          {
+            "text": "Production note: find a real moth."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e19",
+        "type": "scene",
+        "runs": [
+          {
+            "text": "EXT. HARBOR - NIGHT"
+          }
+        ],
+        "sceneNumber": "2"
+      },
+      {
+        "kind": "line",
+        "id": "e20",
+        "type": "action",
+        "runs": [
+          {
+            "text": "Ships. "
+          },
+          {
+            "text": "Fog. ",
+            "rev": "blue"
+          },
+          {
+            "text": "Old fog. ",
+            "rev": "blue",
+            "del": true
+          },
+          {
+            "text": "A foghorn. Characters like é, ü and “curly quotes” survive."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e21",
+        "type": "transition",
+        "runs": [
+          {
+            "text": "SMASH CUT TO:"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e22",
+        "type": "scene",
+        "runs": [
+          {
+            "text": "MONTAGE - THE WORK"
+          }
+        ],
+        "sceneNumber": "2A"
+      },
+      {
+        "kind": "line",
+        "id": "e23",
+        "type": "lyrics",
+        "runs": [
+          {
+            "text": "We go round and round"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e24",
+        "type": "centered",
+        "runs": [
+          {
+            "text": "THE END"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e25",
+        "type": "pagebreak",
+        "runs": []
+      },
+      {
+        "kind": "line",
+        "id": "e26",
+        "type": "scene",
+        "runs": [
+          {
+            "text": "EXT. EPILOGUE - DAWN"
+          }
+        ],
+        "sceneNumber": "3"
+      },
+      {
+        "kind": "line",
+        "id": "e27",
+        "type": "action",
+        "runs": [
+          {
+            "text": "Done."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "e28",
+        "type": "transition",
+        "runs": [
+          {
+            "text": "FADE OUT."
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "id": "sfx1",
+        "type": "sfx",
+        "runs": [
+          {
+            "text": "boom"
+          }
+        ]
+      }
+    ]
+  }
+}

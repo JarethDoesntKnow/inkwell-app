@@ -1,0 +1,43 @@
+.contacts-shell {
+  container-type: inline-size;
+  height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 16px;
+}
+.contacts-shell h1 { font-size: 1.45rem; margin: 0 0 4px; }
+.contacts-shell h2 { font-size: 1.1rem; margin: 12px 0 8px; }
+.contacts-shell h3 { font-size: 1rem; margin-top: 16px; }
+.contacts-shell p { margin: 6px 0 10px; }
+.contacts-actions { gap: 8px; }
+.contacts-shell .btn { min-height: 44px; white-space: normal; text-align: start; }
+.contacts-layout { display: grid; gap: 16px; border-top: 1px solid var(--border); padding-top: 10px; }
+.contacts-layout > section { min-width: 0; }
+.contacts-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.contacts-filters > label { min-width: 0; max-width: 100%; }
+.contacts-filters select { max-width: 100%; }
+.contacts-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.contacts-list > li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.contacts-list .btn[aria-current='true'] { background: var(--bg-active); }
+.contacts-flag { display: block; padding: 6px 0; }
+.contacts-departments { margin: 12px 0; }
+.contacts-notes { white-space: pre-wrap; }
+@container (max-width: 679px) {
+  .contacts-layout[data-detail='true'] .contacts-directory { display: none; }
+}
+@container (min-width: 680px) {
+  .contacts-layout { grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); }
+  .contacts-detail { border-inline-start: 1px solid var(--border); padding-inline-start: 16px; }
+}
+
+.contacts-menu .menu-item { min-height: 44px; }
+
+.contacts-dialog { overflow-wrap: anywhere; }
+.contacts-dialog .btn, .contacts-dialog summary, .contacts-dialog .contacts-flag,
+.contacts-dialog label:has(> input[type="checkbox"]),
+.contacts-shell summary, .contacts-shell .contacts-flag,
+.contacts-shell label:has(> input[type="checkbox"]) { min-height: 44px; }
+.contacts-dialog .field :is(input, select), .contacts-shell .field :is(input, select) { min-height: 44px; }
+.contacts-dialog .contacts-flag, .contacts-shell .contacts-flag,
+.contacts-dialog label:has(> input[type="checkbox"]), .contacts-shell label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; }
+.contacts-dialog summary, .contacts-shell summary { padding-block: 12px; cursor: pointer; }

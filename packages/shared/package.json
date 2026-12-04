@@ -1,0 +1,37 @@
+{
+  "name": "@inkwell/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./fonts/*": "./fonts/*",
+    "./extensions": "./src/extensions/index.ts",
+    "./kernel/document/namedRecords": "./src/kernel/document/namedRecords.ts",
+    "./kernel/document/diff": "./src/kernel/document/diff.ts",
+    "./modules/revisions": "./src/modules/revisions/index.ts",
+    "./modules/pagination": "./src/modules/pagination/index.ts",
+    "./modules/pdf": "./src/modules/pdf/index.ts",
+    "./modules/formatting": "./src/modules/formatting/index.ts",
+    "./modules/transfer": "./src/modules/transfer/index.ts",
+    "./modules/tagging-filters": "./src/modules/tagging-filters/index.ts",
+    "./modules/notes": "./src/modules/notes/index.ts",
+    "./modules/reports": "./src/modules/reports/index.ts",
+    "./modules": "./src/bootstrap/modules.ts",
+    "./kernel": "./src/kernel/index.ts",
+    "./modules/breakdown": "./src/modules/breakdown/index.ts",
+    "./modules/entities": "./src/modules/entities/index.ts",
+    "./modules/share": "./src/modules/share/index.ts",
+    "./modules/*": "./src/modules/*/index.ts"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.3",
+    "fractional-indexing": "^4.0.0",
+    "prosemirror-model": "^1.25.12",
+    "y-prosemirror": "^1.3.7",
+    "yjs": "^13.6.33"
+  }
+}

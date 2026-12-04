@@ -1,0 +1,13 @@
+import {test,expect} from 'vitest';
+import fc from 'fast-check';
+import * as Y from 'yjs';
+import {zipSync,strToU8} from 'fflate';
+import { importFile, writeFdx, SAFE_ID } from '@inkwell/shared/modules/transfer';
+import { emptyDoc } from '@inkwell/shared/kernel';
+import { replaceScriptInYdoc, ydocToScript } from '@inkwell/shared/kernel';
+import { computeBreakdown, writeBreakdownHtml, writeElementsCsv, categoryOf } from '@inkwell/shared/modules/breakdown';
+import { writeJson } from '@inkwell/shared/modules/transfer';
+function usable(name:string,bytes:Uint8Array){let d;try{d=importFile(name,bytes);}catch(e){expect(e).toBeInstanceOf(Error);return;}const y=new Y.Doc();replaceScriptInYdoc(y,d);const back=ydocToScript(y);computeBreakdown(back);writeFdx(back);writeBreakdownHtml(back);for(const b of back.blocks)expect(b.id).toMatch(SAFE_ID);}
+test('QA6c hostile HTML RTF DOCX Celtx clean and remain exportable',()=>{fc.assert(fc.property(fc.string({maxLength:300}),fc.constantFrom('__proto__','constructor','<img src=x onerror=alert(1)>','\u0000','\t=1+1'),(text,key)=>{usable('x.html',strToU8(`<html><body><p class="${key}">${text}</p></body></html>`));usable('x.rtf',strToU8(`{\\rtf1 ${text}${key}}`));usable('x.docx',zipSync({'word/document.xml':strToU8(`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>${text}${key}</w:t></w:r></w:p></w:body></w:document>`)}));usable('x.celtx',zipSync({'script.html':strToU8(`<html><body><p class="action">${text}${key}</p></body></html>`)}));}),{numRuns:200});});
+test('QA6c hostile text is escaped in HTML and formula cells are neutralized',()=>{for(const name of ['=1+1','+cmd','-1+1','@SUM(A1)','\t=1+1','\r=1+1','<img src=x onerror="alert(1)">','constructor','__proto__']){const d=emptyDoc();d.meta.tags=[{id:'tag1',name,color:'#fff',category:'props',element:true}];d.blocks=[{kind:'line',id:'s',type:'scene',runs:[{text:'INT. ROOM - DAY'}]},{kind:'line',id:'a',type:'action',runs:[{text:'item',tags:['tag1']}]}];const b=computeBreakdown(d);const html=writeBreakdownHtml(d,{},b);expect(html).not.toContain('<img');const csv=writeElementsCsv(d,{},b);if(/^[=+\-@\t\r]/.test(name))expect(csv).toContain("'"+name);expect(categoryOf('constructor')).toBe('other');}});
+test('QA6c nested and oversized JSON metadata remains usable or rejected',()=>{for(const value of [JSON.parse('{"constructor":{"prototype":{"polluted":true}}}'),JSON.parse('{"__proto__":{"polluted":true}}'),{title:'x'.repeat(200000)},{title:{deep:{value:1}}}]){const d=emptyDoc();d.meta.titlePage=value as any;usable('x.json',strToU8(writeJson(d)));}expect(({} as any).polluted).toBeUndefined();});

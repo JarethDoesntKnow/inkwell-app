@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Courier Prime" w:hAnsi="Courier Prime" w:cs="Courier New"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+<w:lang w:val="en"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="exact"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SceneHeading">
+<w:name w:val="Scene Heading"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Action">
+<w:name w:val="Action"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Character">
+<w:name w:val="Character"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="3168" w:right="720"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Parenthetical">
+<w:name w:val="Parenthetical"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="2304" w:right="2880"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Dialogue">
+<w:name w:val="Dialogue"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="1440" w:right="2160"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Transition">
+<w:name w:val="Transition"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="5760" w:right="0"/>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Shot">
+<w:name w:val="Shot"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Centered">
+<w:name w:val="Centered"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:rPr>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Lyrics">
+<w:name w:val="Lyrics"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="1440" w:right="2160"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:i/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Note">
+<w:name w:val="Note"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:i/>
+<w:vanish/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="ActSection">
+<w:name w:val="Act / Section"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+<w:b/>
+<w:vanish/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Synopsis">
+<w:name w:val="Synopsis"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:i/>
+<w:vanish/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SFX">
+<w:name w:val="SFX"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="240" w:after="0" w:line="240" w:lineRule="exact"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageTitle">
+<w:name w:val="Title Page Title"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:rPr>
+<w:caps/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageCredit">
+<w:name w:val="Title Page Credit"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageAuthors">
+<w:name w:val="Title Page Authors"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageSource">
+<w:name w:val="Title Page Source"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageNotes">
+<w:name w:val="Title Page Notes"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageDraftDate">
+<w:name w:val="Title Page Draft Date"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageContact">
+<w:name w:val="Title Page Contact"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="left"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="TitlePageCopyright">
+<w:name w:val="Title Page Copyright"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="left"/>
+</w:pPr>
+</w:style>
+</w:styles>

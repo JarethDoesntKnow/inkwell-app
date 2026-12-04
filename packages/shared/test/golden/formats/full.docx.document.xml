@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageTitle"/>
+<w:spacing w:before="8640"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Full Featured</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageCredit"/>
+<w:spacing w:before="480"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Written by</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageAuthors"/>
+<w:spacing w:before="240"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Grace Hopper</w:t>
+</w:r>
+<w:r>
+<w:br/>
+<w:t xml:space="preserve">and Alan Turing</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageSource"/>
+<w:spacing w:before="480"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Based on the novel by Someone</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageDraftDate"/>
+<w:spacing w:before="2880"/>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">November 4, 2026</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageContact"/>
+<w:spacing w:before="240"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Agent Name</w:t>
+</w:r>
+<w:r>
+<w:br/>
+<w:t xml:space="preserve">agent@example.com</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="TitlePageCopyright"/>
+<w:spacing w:before="120"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">(c) 2026</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="ActSection"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ACT ONE</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="ActSection"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">THE LAB</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SceneHeading"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">1  </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">INT. NAVAL LAB - DAY</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Synopsis"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Grace finds the bug.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Action"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A room full of relays. GRACE (40s) leans over a panel. She's </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+</w:rPr>
+<w:t xml:space="preserve">focused</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">brilliant</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, and </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:u w:val="single"/>
+</w:rPr>
+<w:t xml:space="preserve">tired</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Character"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">GRACE</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Parenthetical"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">(muttering)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Dialogue"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">There's something in here.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Character"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ALAN (O.S.)</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Dialogue"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">What did you say?</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Character"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">GRACE</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Dialogue"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A moth. A real one!</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8640" w:type="dxa"/>
+<w:tblCaption w:val="inkwell:dual"/>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4320"/>
+<w:gridCol w:w="4320"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4320" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Character"/>
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">BRIAN</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Dialogue"/>
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Wait for it.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4320" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Character"/>
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">CLAIRE</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Dialogue"/>
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">I'm waiting.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p/>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Note"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Production note: find a real moth.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SceneHeading"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">2  </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">EXT. HARBOR - NIGHT</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Action"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Ships. </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Fog. </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">A foghorn. Characters like é, ü and “curly quotes” survive.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Transition"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">SMASH CUT TO:</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SceneHeading"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">2A  </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">MONTAGE - THE WORK</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Lyrics"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">We go round and round</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Centered"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">THE END</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SceneHeading"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">3  </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">EXT. EPILOGUE - DAWN</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Action"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Done.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Transition"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">FADE OUT.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SFX"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">BOOM</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rIdHeader"/>
+<w:titlePg/>
+<w:pgSz w:w="12240" w:h="15840"/>
+<w:pgMar w:top="1440" w:right="1440" w:bottom="1080" w:left="2160" w:header="720" w:footer="720" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>

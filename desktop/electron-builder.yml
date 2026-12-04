@@ -1,0 +1,26 @@
+appId: io.github.jarethdoesntknow.inkwell
+productName: Inkwell
+artifactName: Inkwell-${version}-${os}-${arch}.${ext}
+icon: ../apps/web/public/icon-512.png
+files:
+  - main.cjs
+extraResources:
+  - from: .runtime
+    to: runtime
+  - from: ../LICENSE
+    to: LICENSE
+npmRebuild: false
+win:
+  target: nsis
+nsis:
+  oneClick: true
+  perMachine: false
+mac:
+  category: public.app-category.productivity
+  target: dmg
+linux:
+  category: Office
+  syncDesktopName: true
+  target:
+    - AppImage
+    - deb

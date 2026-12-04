@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<FinalDraft DocumentType="Script" Template="No" Version="5">
+  <Content>
+    <Paragraph InkwellLevel="1" Type="Outline"><Text>ACT ONE</Text></Paragraph>
+    <Paragraph InkwellLevel="2" Type="Outline"><Text>The Lab</Text></Paragraph>
+    <Paragraph Number="1" Type="Scene Heading"><Text>INT. NAVAL LAB - DAY</Text></Paragraph>
+    <Paragraph Type="Synopsis"><Text>Grace finds the bug.</Text></Paragraph>
+    <Paragraph Type="Action"><Text>A room full of relays. GRACE (40s) leans over a panel. She's </Text><Text Style="Italic">focused</Text><Text>, </Text><Text Style="Bold">brilliant</Text><Text>, and </Text><Text Style="Underline">tired</Text><Text>.</Text></Paragraph>
+    <Paragraph Type="Character"><Text>GRACE</Text></Paragraph>
+    <Paragraph Type="Parenthetical"><Text>(muttering)</Text></Paragraph>
+    <Paragraph Type="Dialogue"><Text>There's something in here.</Text></Paragraph>
+    <Paragraph Type="Character"><Text>ALAN (O.S.)</Text></Paragraph>
+    <Paragraph Type="Dialogue"><Text>What did you say?</Text></Paragraph>
+    <Paragraph Type="Character"><Text>GRACE</Text></Paragraph>
+    <Paragraph Type="Dialogue"><Text>A moth. A real one!</Text></Paragraph>
+    <Paragraph Type="Character">
+      <DualDialogue>
+      <Paragraph Type="Character"><Text>BRIAN</Text></Paragraph>
+      <Paragraph Type="Dialogue"><Text>Wait for it.</Text></Paragraph>
+      <Paragraph Type="Character"><Text>CLAIRE</Text></Paragraph>
+      <Paragraph Type="Dialogue"><Text>I'm waiting.</Text></Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Note"><Text>Production note: find a real moth.</Text></Paragraph>
+    <Paragraph Number="2" Type="Scene Heading"><Text>EXT. HARBOR - NIGHT</Text></Paragraph>
+    <Paragraph Type="Action"><Text>Ships. </Text><Text RevisionID="1">Fog. </Text><Text RevisionID="1" Style="Strikeout" InkwellDeleted="Yes">Old fog. </Text><Text>A foghorn. Characters like é, ü and “curly quotes” survive.</Text></Paragraph>
+    <Paragraph Type="Transition"><Text>SMASH CUT TO:</Text></Paragraph>
+    <Paragraph Number="2A" Type="Scene Heading"><Text>MONTAGE - THE WORK</Text></Paragraph>
+    <Paragraph Type="Lyrics"><Text>We go round and round</Text></Paragraph>
+    <Paragraph Alignment="Center" Type="Action"><Text>THE END</Text></Paragraph>
+    <Paragraph StartsNewPage="Yes" Type="Action"><Text></Text></Paragraph>
+    <Paragraph Number="3" Type="Scene Heading"><Text>EXT. EPILOGUE - DAWN</Text></Paragraph>
+    <Paragraph Type="Action"><Text>Done.</Text></Paragraph>
+    <Paragraph Type="Transition"><Text>FADE OUT.</Text></Paragraph>
+    <Paragraph Type="SFX"><Text>BOOM</Text></Paragraph>
+  </Content>
+  <TitlePage>
+    <Content>
+      <Paragraph Alignment="Center" InkwellField="title" SpaceBefore="216" Type="Text"><Text>Full Featured</Text></Paragraph>
+      <Paragraph Alignment="Center" InkwellField="credit" SpaceBefore="24" Type="Text"><Text>Written by</Text></Paragraph>
+      <Paragraph Alignment="Center" InkwellField="authors" SpaceBefore="12" Type="Text"><Text>Grace Hopper</Text><Text>
+</Text><Text>and Alan Turing</Text></Paragraph>
+      <Paragraph Alignment="Center" InkwellField="source" SpaceBefore="24" Type="Text"><Text>Based on the novel by Someone</Text></Paragraph>
+      <Paragraph Alignment="Right" InkwellField="draftDate" SpaceBefore="144" Type="Text"><Text>November 4, 2026</Text></Paragraph>
+      <Paragraph Alignment="Left" InkwellField="contact" SpaceBefore="12" Type="Text"><Text>Agent Name</Text><Text>
+</Text><Text>agent@example.com</Text></Paragraph>
+      <Paragraph Alignment="Left" InkwellField="copyright" SpaceBefore="12" Type="Text"><Text>(c) 2026</Text></Paragraph>
+    </Content>
+  </TitlePage>
+  <ElementSettings>
+    <ElementSettings Type="Scene Heading"><FontSpec Font="Courier Prime" Size="12" Style="AllCaps"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Action"><FontSpec Font="Courier Prime" Size="12" Style=""/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Character"><FontSpec Font="Courier Prime" Size="12" Style="AllCaps"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="3.70" RightIndent="7.00" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Parenthetical"><FontSpec Font="Courier Prime" Size="12" Style=""/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="3.10" RightIndent="5.50" SpaceBefore="0" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Dialogue"><FontSpec Font="Courier Prime" Size="12" Style=""/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="2.50" RightIndent="6.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Transition"><FontSpec Font="Courier Prime" Size="12" Style="AllCaps"/><ParagraphSpec Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="5.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Shot"><FontSpec Font="Courier Prime" Size="12" Style="AllCaps"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Lyrics"><FontSpec Font="Courier Prime" Size="12" Style="Italic"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="2.50" RightIndent="6.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Note"><FontSpec Font="Courier Prime" Size="12" Style="Italic"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Outline"><FontSpec Font="Courier Prime" Size="12" Style="Bold+AllCaps"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="Synopsis"><FontSpec Font="Courier Prime" Size="12" Style="Italic"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+    <ElementSettings Type="SFX"><FontSpec Font="Courier Prime" Size="12" Style="AllCaps"/><ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/></ElementSettings>
+  </ElementSettings>
+  <Revisions ActiveSet="1" Location="">
+    <Revision Color="#9E9EC5C5FEFE" FullRevision="false" ID="1" Mark="*" Name="Blue Rev." PageColor="#9E9EC5C5FEFE" Style="" InkwellId="blue" InkwellDate="2026-11-04" InkwellActive="Yes"/>
+  </Revisions>
+  <InkwellMeta Template="feature" Lang="en" SceneNumbers="Show"/>
+</FinalDraft>

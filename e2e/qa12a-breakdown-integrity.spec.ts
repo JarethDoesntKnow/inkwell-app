@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+import {asAdmin} from './helpers';
+test('QA12a local backup restore never transfers an item to a replacement identity',async({page},info)=>{
+ await page.clock.install();await asAdmin(page);
+ const {project}=await(await page.request.post('/api/projects',{data:{name:'QA12a replacement'}})).json();
+ const raw={meta:{template:'feature',production:{version:1,scenes:[{scene:0,items:[{name:'Alpha',category:'props'}]}],elements:{alpha:{name:'Alpha',category:'props',notes:'ORIGINAL RECORD'}}}},blocks:[{kind:'line',id:'s',type:'scene',runs:[{text:'INT. ROOM - DAY'}]}]};
+ const {document}=await(await page.request.post(`/api/projects/${project.id}/import`,{multipart:{file:{name:'Continuity.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(raw))}}})).json();
+ await page.goto(`/p/${project.id}/d/${document.id}`);await expect(page.locator('.pm-script:visible')).toBeVisible();await page.keyboard.press('Control+Alt+k');
+ const sheet=page.getByRole('article',{name:'Breakdown sheet for scene 1'});
+ await sheet.getByRole('button',{name:'Alpha',exact:true}).click();
+ await expect(page.getByLabel('Element name',{exact:true})).toHaveValue('Alpha');
+ await page.clock.fastForward(21000);
+ await expect.poll(()=>page.evaluate(async()=>new Promise<number>(resolve=>{const r=indexedDB.open('inkwell-local-backups',1);r.onsuccess=()=>{const q=r.result.transaction('backups').objectStore('backups').count();q.onsuccess=()=>resolve(q.result);};}))).toBeGreaterThan(0);
+ const before=await(await page.request.get(`/api/docs/${document.id}/export/json`)).json();
+ const original=Object.values(before.document.meta.production.elements)[0] as any;
+ await page.keyboard.press('Control+Alt+k');await sheet.getByRole('button',{name:'Remove Alpha from this scene',exact:true}).click();
+ await page.getByRole('tab',{name:'Alpha',exact:true}).click();
+ await page.getByRole('button',{name:'Delete this element (it is not used in any scene)',exact:true}).click();
+ await page.keyboard.press('Control+Alt+k');
+ await sheet.getByLabel('Element to add to this scene').fill('Alpha');await sheet.getByRole('button',{name:'Add',exact:true}).click();
+ const current=await(await page.request.get(`/api/docs/${document.id}/export/json`)).json();
+ const replacement=Object.values(current.document.meta.production.elements)[0] as any;
+ expect(replacement.id).not.toBe(original.id);
+ await page.keyboard.press('Control+p');await page.getByPlaceholder('Type a command…').fill('Open local backups');await page.keyboard.press('Enter');
+ await page.locator('.timeline-item').filter({hasText:'Continuity'}).first().click();await page.getByRole('button',{name:'Restore',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Restore',exact:true}).click();
+ await page.screenshot({path:info.outputPath('local-restore-replacement.png'),fullPage:true});
+ await expect.poll(async()=>{const data=await(await page.request.get(`/api/docs/${document.id}/export/json`)).json();return data.document.meta.production.scenes[0].items[0].elementId;}).not.toBe(replacement.id);
+});
